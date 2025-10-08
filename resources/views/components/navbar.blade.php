@@ -31,6 +31,14 @@
                     Classrooms
               </x-nav-link>
 
+              <x-nav-link href="{{ route('teacher') }}" :active="request()->routeIs('teacher')">
+                    Teachers
+              </x-nav-link>
+
+              <x-nav-link href="{{ route('subject') }}" :active="request()->routeIs('subject')">
+                    Subjects
+              </x-nav-link>
+
             </div>
           </div>
         </div>
