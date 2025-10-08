@@ -13,11 +13,9 @@ class TeacherController extends Controller
     public function index()
     {
 
-
-        $teachers = Teacher::all();
+        $teachers = Teacher::with('subject')->get();
 
         return view('teacher', compact('teachers'))->with('judul', 'Teachers');
-
     }
 
     /**
