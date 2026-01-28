@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\Teacher;
 use Illuminate\Database\Seeder;
 use App\Models\Classroom;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -25,7 +26,7 @@ class DatabaseSeeder extends Seeder
 
         Subject::factory(5)->create();
 
-        // Buat guru unik per subject
+
         $subjects = Subject::all();
         foreach ($subjects as $subject) {
             Teacher::factory()->create([
@@ -36,6 +37,14 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+        ]);
+
+        User::create([
+            'name' => 'Admin',
+            'email' => 'admin@admin.com',
+            'password' => Hash::make('admin123'),
+            'email_verified_at' => now(),
+            'role' => 'admin',
         ]);
     }
 }

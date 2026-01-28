@@ -1,5 +1,3 @@
-@extends('components.layout')
-
-@section('content')
-    <h3>Ini adalah halaman home</h3>
-@endsection
+<x-layout title="Home" header="Home">
+    <h2 class="text-2xl font-bold">Welcome Home</h2>
+</x-layout>

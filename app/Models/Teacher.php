@@ -7,8 +7,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Teacher extends Model
 {
-    /** @use HasFactory<\Database\Factories\StudentFactory> */
     use HasFactory;
+
+    protected $with = ['subject'];
+
+    protected $fillable = [
+        'name',
+        'subject_id',
+        'phone',
+        'email',
+        'address',
+    ];
 
     public function subject()
     {

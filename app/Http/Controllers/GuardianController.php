@@ -12,52 +12,20 @@ class GuardianController extends Controller
      */
     public function index()
     {
-        // $students = [
-        //     [
-        //     'id' => 1,
-        //     'name' => 'Adrik',
-        //     'class' => 'X PPLG 2',
-        //     'email' => 'adrikk@mail.com',
-        //     'address' => 'Undaan, Kudus',
-        //     ],
-
-        //     [
-        //     'id' => 2,
-        //     'name' => 'Rakha',
-        //     'class' => 'XI PPLG 1',
-        //     'email' => 'romania@mail.com',
-        //     'address' => 'Surabaya',
-        //     ],
-
-        //     [
-        //     'id' => 3,
-        //     'name' => 'Zaky',
-        //     'class' => 'XI PPLG 1',
-        //     'email' => 'robert@mail.com',
-        //     'address' => 'Bekasi',
-        //     ],
-
-        //     [
-        //     'id' => 4,
-        //     'name' => 'Galih',
-        //     'class' => 'XI PPLG 1',
-        //     'email' => 'guyfromforntie@mail.com',
-        //     'address' => 'Bekasi',
-        //     ],
-
-        //     [
-        //     'id' => 5,
-        //     'name' => 'Raden',
-        //     'class' => 'XI PPLG 1',
-        //     'email' => 'denden@mail.com',
-        //     'address' => 'Banten',
-        //     ]
+        // $student = [
+        //     ['id' => 1,'name' => 'Aldestha Nendrayanto', 'email' => 'nendra@gmail.com', 'address' => 'Gribig', 'kelas' => '11 PPLG 1'],
+        //     ['id' => 2,'name' => 'Aldikky Arfian Susanto', 'email' => 'dikky@gmail.com', 'address' => 'Kudus', 'kelas' => '11 PPLG 1'],
+        //     ['id' => 3,'name' => 'Alfian Fadhil Pradana', 'email' => 'fadhil@example.com', 'address' => 'Kudus', 'kelas' => '11 PPLG 1'],
+        //     ['id' => 4,'name' => 'Almira Natahania', 'email' => 'mira@gmail.com', 'address' => 'Kudus', 'kelas' => '11 PPLG 1'],
+        //     ['id' => 5,'name' => 'Arza Armandhito', 'email' => 'arza@gmail.com', 'address' => 'Kudus', 'kelas' => '11 PPLG 1'],
         // ];
 
         $guardians = Guardian::all();
-
-        return view('guardian', compact('guardians'))->with('judul', 'Guardians');
-
+        // return view('guardian', ['title' => 'Guardian', 'guardian' => $guardian]);
+         return view('guardian', [
+        'title' => 'Guardian',
+        'guardians' => $guardians
+    ]);
     }
 
     /**

@@ -8,8 +8,20 @@ class ClassroomController extends Controller
 {
     public function index()
     {
-         $classrooms = Classroom::all();
+        $classroom = Classroom::all(); 
+        return view('classrooms', [
+            'title' => 'Classrooms', 
+            'classrooms' => $classroom
+        ]);
+    }
+        public function adminIndex()
+    {
+        $classroom = Classroom::all();
 
-        return view('classroom', compact('classrooms'))->with('judul', 'Classroom');
+        // Mengarah ke resources/views/admin/classroom.blade.php
+        return view('admin.classrooms', [ 
+            'title' => 'Data Classroom (Admin)',
+            'classrooms' => $classroom
+        ]);
     }
 }

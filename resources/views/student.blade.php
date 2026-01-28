@@ -1,6 +1,4 @@
-@extends('components.layout')
-
-@section('content')
+<x-layout :title="$title" header="Students">
 <div class="overflow-x-auto">
     <table class="min-w-full divide-y divide-gray-200 bg-white shadow-md rounded-lg">
         <thead class="bg-gray-800">
@@ -25,4 +23,4 @@
         </tbody>
     </table>
 </div>
-@endsection
+</x-layout>

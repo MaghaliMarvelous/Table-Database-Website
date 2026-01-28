@@ -6,10 +6,18 @@ use Illuminate\Http\Request;
 
 class ProfilController extends Controller
 {
-    public function index()
+    public function index() {
+           return view('profil' , [
+        'title' => 'Profil', 'nama' => 'nama', 'kelas' => 'kelas', 'sekolah' => 'sekolah'
+    ]);
+    }
+    public function adminIndex()
     {
-        return view('profil', [
-            "judul" => "Profil"
+        return view('components.admin.profil', [
+            'title' => 'Profil Admin',
+            'nama' => 'test',
+            'kelas' => 'XI PPLG 1',
+            'sekolah' => 'SMK Raden Umar Said'
         ]);
     }
 }

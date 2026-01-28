@@ -1,30 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
-    @vite('resources/css/app.css')
-    <title>{{ $judul ?? 'Document' }}</title>
+    <title>{{ $title ?? 'Admin Panel' }}</title>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="h-full bg-gray-900">
-    <div class="min-h-full">
-        <x-navbar></x-navbar>
 
-        <!-- Header -->
-        <header class="relative bg-gray-800 after:pointer-events-none after:absolute after:inset-x-0 after:inset-y-0 after:border-y after:border-white/10">
-            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                <h1 class="text-3xl font-bold tracking-tight text-white">
-                    {{ $judul ?? '' }}
-                </h1>
-            </div>
-        </header>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
 
-        <main>
-            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                @yield('content')
-            </div>
-        </main>
-    </div>
+    <x-navbar />
+
+    {{-- <header class="bg-white dark:bg-gray-800 shadow px-6 py-4">
+        <h1 class="text-xl font-semibold">
+            {{ $header ?? 'Dashboard' }}
+        </h1>
+    </header> --}}
+
+    <main class="p-6">
+        {{ $slot }}
+    </main>
+
 </body>
 </html>
